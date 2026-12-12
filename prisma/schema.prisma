@@ -1,0 +1,280 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BusinessCategory {
+  CAFE_COFFEE_SHOP
+  BAKERY_PATISSERIE
+  RESTAURANT_BISTRO
+  RETAIL_BOUTIQUE
+  SALON_WELLNESS
+  OTHER_LOCAL_BUSINESS
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+enum ProgramType {
+  POINTS
+  STAMPS
+  TIERS
+}
+
+enum MembershipStatus {
+  ACTIVE
+  PAUSED
+  REVOKED
+}
+
+enum TransactionType {
+  PURCHASE
+  ADJUSTMENT
+  BONUS
+  REFUND
+}
+
+enum TransactionStatus {
+  COMPLETED
+  VOIDED
+}
+
+enum LedgerEntryType {
+  EARN
+  REDEEM
+  ADJUST
+  EXPIRE
+}
+
+enum RedemptionStatus {
+  ISSUED
+  FULFILLED
+  CANCELLED
+}
+
+model User {
+  id           String           @id @default(cuid())
+  email        String           @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  memberships  BusinessMember[]
+  auditLogs    AuditLog[]
+}
+
+model Business {
+  id                  String           @id @default(cuid())
+  slug                String           @unique
+  name                String
+  category            BusinessCategory @default(CAFE_COFFEE_SHOP)
+  onboardingCompleted Boolean          @default(false)
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  members             BusinessMember[]
+  profile             BusinessProfile?
+  loyaltyPrograms     LoyaltyProgram[]
+  customers           Customer[]
+  memberships         Membership[]
+  transactions        Transaction[]
+  pointsLedger        PointsLedger[]
+  rewards             Reward[]
+  redemptions         Redemption[]
+  auditLogs           AuditLog[]
+}
+
+model BusinessMember {
+  id         String     @id @default(cuid())
+  businessId String
+  userId     String
+  role       MemberRole @default(OWNER)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  business   Business   @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, userId])
+  @@index([userId])
+}
+
+model BusinessProfile {
+  id            String   @id @default(cuid())
+  businessId    String   @unique
+  logoUrl       String?
+  businessEmail String
+  contactNumber String
+  address       String
+  currency      String   @default("INR")
+  timezone      String   @default("Asia/Kolkata")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  business      Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+}
+
+model LoyaltyProgram {
+  id            String       @id @default(cuid())
+  businessId    String
+  name          String
+  description   String?
+  type          ProgramType  @default(POINTS)
+  pointsPerUnit Int          @default(1)
+  unitAmount    Int          @default(100)
+  isActive      Boolean      @default(true)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  business      Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  memberships   Membership[]
+  rewards       Reward[]
+
+  @@index([businessId])
+}
+
+model Customer {
+  id          String       @id @default(cuid())
+  businessId  String
+  fullName    String
+  email       String?
+  phone       String?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  business    Business     @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  memberships Membership[]
+
+  @@unique([businessId, email])
+  @@unique([businessId, phone])
+  @@index([businessId])
+}
+
+model Membership {
+  id           String           @id @default(cuid())
+  businessId   String
+  customerId   String
+  programId    String
+  memberCode   String
+  status       MembershipStatus @default(ACTIVE)
+  joinedAt     DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  business     Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer     Customer         @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  program      LoyaltyProgram   @relation(fields: [programId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  ledger       PointsLedger[]
+  redemptions  Redemption[]
+
+  @@unique([businessId, memberCode])
+  @@unique([customerId, programId])
+  @@index([businessId])
+}
+
+model Transaction {
+  id             String            @id @default(cuid())
+  businessId     String
+  membershipId   String
+  idempotencyKey String
+  type           TransactionType   @default(PURCHASE)
+  amountMinor    Int
+  currency       String            @default("INR")
+  reference      String?
+  status         TransactionStatus @default(COMPLETED)
+  occurredAt     DateTime          @default(now())
+  createdAt      DateTime          @default(now())
+
+  business       Business          @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  membership     Membership        @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  ledgerEntries  PointsLedger[]
+
+  @@unique([businessId, idempotencyKey])
+  @@index([businessId, occurredAt])
+  @@index([membershipId])
+}
+
+model PointsLedger {
+  id             String          @id @default(cuid())
+  businessId     String
+  membershipId   String
+  transactionId  String?
+  redemptionId   String?
+  entryType      LedgerEntryType
+  pointsDelta    Int
+  idempotencyKey String
+  description    String?
+  createdAt      DateTime        @default(now())
+
+  business       Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  membership     Membership      @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  transaction    Transaction?    @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+  redemption     Redemption?     @relation(fields: [redemptionId], references: [id], onDelete: SetNull)
+
+  @@unique([businessId, idempotencyKey])
+  @@index([businessId, membershipId, createdAt])
+}
+
+model Reward {
+  id          String          @id @default(cuid())
+  businessId  String
+  programId   String?
+  title       String
+  description String?
+  pointsCost  Int
+  isActive    Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  business    Business        @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  program     LoyaltyProgram? @relation(fields: [programId], references: [id], onDelete: SetNull)
+  redemptions Redemption[]
+
+  @@index([businessId])
+}
+
+model Redemption {
+  id             String           @id @default(cuid())
+  businessId     String
+  membershipId   String
+  rewardId       String
+  idempotencyKey String
+  pointsSpent    Int
+  status         RedemptionStatus @default(ISSUED)
+  redeemedAt     DateTime         @default(now())
+  createdAt      DateTime         @default(now())
+
+  business       Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  membership     Membership       @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  reward         Reward           @relation(fields: [rewardId], references: [id], onDelete: Restrict)
+  ledgerEntries  PointsLedger[]
+
+  @@unique([businessId, idempotencyKey])
+  @@index([businessId, redeemedAt])
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  businessId  String?
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+
+  business    Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  actor       User?     @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([businessId, createdAt])
+  @@index([actorUserId])
+}
