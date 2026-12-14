@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import "@/styles/marketing.css";
-import { MarketingFooter } from "@/components/marketing/MarketingFooter";
-import { MarketingNav } from "@/components/marketing/MarketingNav";
 import { MarketingRevealObserver } from "@/components/marketing/MarketingRevealObserver";
+import { ProductModules } from "@/components/marketing/ProductModules";
+import { SiteFooter } from "@/components/marketing/SiteFooter";
+import { SiteNav } from "@/components/marketing/SiteNav";
 
 export const metadata: Metadata = {
   title: "Platform Features — StrategicWave by Halfwave Platforms",
@@ -11,180 +13,62 @@ export const metadata: Metadata = {
     "Explore the six StrategicWave modules: WavePass, WaveRewards, WaveConnect, WaveNotify, WaveInsights, and WaveGrowth.",
 };
 
-const MODULES = [
-  {
-    code: "WAVE / 01",
-    symbol: "▣",
-    name: "WavePass",
-    status: "Planned",
-    summary:
-      "Your brand, in their wallet. Digital membership cards for Apple Wallet and Google Wallet with live loyalty details.",
-    details: [
-      "Branded digital passes for Apple Wallet and Google Wallet",
-      "QR-based customer identification at checkout",
-      "Pass updates when eligible rewards change",
-    ],
-  },
-  {
-    code: "WAVE / 02",
-    symbol: "✳",
-    name: "WaveRewards",
-    status: "In Foundation",
-    summary:
-      "Points, stamps, tiers and special offers. Build a reward programme that fits the way your business works.",
-    details: [
-      "Auditable points ledger and idempotent transaction tracking",
-      "Configurable reward rules for cafés and coffee shops",
-      "Clear redemption tracking inside your business console",
-    ],
-  },
-  {
-    code: "WAVE / 03",
-    symbol: "↔",
-    name: "WaveConnect",
-    status: "Planned",
-    summary:
-      "Connect supported billing and POS systems to record eligible purchases and award rewards with less manual effort.",
-    details: [
-      "Designed for independent café billing and POS workflows",
-      "Idempotent event ingestion to prevent duplicate credits",
-      "Tenant-isolated API architecture",
-    ],
-  },
-  {
-    code: "WAVE / 04",
-    symbol: "◉",
-    name: "WaveNotify",
-    status: "Planned",
-    summary:
-      "Send timely, relevant updates — from reward reminders to thoughtful offers — with customer preferences at the centre.",
-    details: [
-      "Permission-based customer communication",
-      "Reward unlock and milestone notifications",
-      "Respectful frequency and opt-in controls",
-    ],
-  },
-  {
-    code: "WAVE / 05",
-    symbol: "⌁",
-    name: "WaveInsights",
-    status: "In Foundation",
-    summary:
-      "Understand enrolments, repeat visits, redemptions and campaign performance through a clear business dashboard.",
-    details: [
-      "Overview of members, points issued, and rewards redeemed",
-      "Customer activity and recent transaction visibility",
-      "Multi-tenant business console with role-based access",
-    ],
-  },
-  {
-    code: "WAVE / 06",
-    symbol: "↗",
-    name: "WaveGrowth",
-    status: "Planned",
-    summary:
-      "Turn customer understanding into action with practical segments, campaign tools and smarter retention workflows.",
-    details: [
-      "Practical customer segmentation for repeat visits",
-      "Targeted retention campaigns for local businesses",
-      "Built for independent cafés and coffee shops first",
-    ],
-  },
-];
-
 export default function FeaturesPage() {
   return (
-    <div className="sw-marketing">
-      <a className="skip" href="#top">
+    <div className="sw-marketing" id="top">
+      <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <div className="noise" />
-      <MarketingNav />
+      <SiteNav />
       <MarketingRevealObserver />
 
-      <main id="top">
-        <section className="solution" style={{ paddingTop: "clamp(70px, 8vw, 110px)" }}>
-          <div className="wrap">
-            <div className="section-top reveal in">
-              <div>
-                <div className="section-index mono">
-                  02 / One connected platform
-                </div>
-                <h2>
-                  Six modules.
-                  <br />
-                  Built for the next visit.
-                </h2>
-              </div>
-              <p className="section-intro">
-                StrategicWave is being built as a modular platform for
-                independent cafés, coffee shops, and local businesses.
-              </p>
+      <main id="main-content">
+        <section className="sw-section sw-section-forest pb-10">
+          <div className="sw-container">
+            <div className="sw-eyebrow text-[#b9f7cf]">
+              02 / One connected platform
             </div>
-
-            <div className="solution-grid reveal in">
-              {MODULES.map((mod) => (
-                <article className="feature" key={mod.code}>
-                  <div className="symbol">{mod.symbol}</div>
-                  <span className="num mono">
-                    {mod.code} · {mod.status}
-                  </span>
-                  <h3>{mod.name}</h3>
-                  <p style={{ marginBottom: "18px" }}>{mod.summary}</p>
-                  <ul
-                    style={{
-                      listStyle: "none",
-                      padding: 0,
-                      margin: 0,
-                      borderTop: "1px solid rgba(255,255,255,0.1)",
-                      paddingTop: "14px",
-                      display: "grid",
-                      gap: "8px",
-                      fontSize: "12px",
-                      color: "#c1cec4",
-                    }}
-                  >
-                    {mod.details.map((item) => (
-                      <li key={item}>↗ {item}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
+            <h1 className="sw-section-heading mt-4">
+              Six modules. Built for the next visit.
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#a5b6aa]">
+              StrategicWave is being built as a modular platform for independent
+              cafés, coffee shops, and local businesses. Below is the accurate
+              status of every module across foundation and roadmap.
+            </p>
           </div>
         </section>
 
-        <section className="final-cta">
-          <div className="wrap cta-inner">
+        <ProductModules showRoadmapLink={false} />
+
+        <section className="sw-section sw-section-paper">
+          <div className="sw-container flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <div className="mono">Ready to set up your business?</div>
-              <h2>
-                Start with your
-                <br />
-                business console.
+              <div className="sw-eyebrow text-[#47705a]">
+                Ready to get started?
+              </div>
+              <h2 className="sw-section-heading">
+                Open your business console.
               </h2>
             </div>
-            <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-              <Link className="btn" href="/register">
-                Create business account <span>↗</span>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/register" className="sw-btn-primary">
+                <span>Create business account</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                className="btn"
                 href="/contact"
-                style={{
-                  background: "transparent",
-                  color: "var(--forest)",
-                  border: "1px solid var(--forest)",
-                }}
+                className="inline-flex items-center gap-2 rounded border border-[#12231c]/30 px-5 py-3.5 text-sm font-medium text-[#12231c] hover:border-[#12231c]"
               >
-                Talk to us <span>↗</span>
+                <span>Talk to our team</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <MarketingFooter />
+      <SiteFooter />
     </div>
   );
 }
