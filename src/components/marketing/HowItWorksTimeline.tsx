@@ -52,7 +52,13 @@ export function HowItWorksTimeline() {
           {STAGES.map((stage) => (
             <article key={stage.step} className="sw-timeline-step">
               <div className="flex items-center gap-3">
-                <span className="sw-step-badge">STAGE {stage.step}</span>
+                <span className="sw-step-badge">
+                  <span
+                    className="h-2 w-2 rounded-full bg-[#d8ff63]"
+                    aria-hidden="true"
+                  />
+                  STAGE {stage.step}
+                </span>
               </div>
               <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.03em] text-[#12231c]">
                 {stage.title}

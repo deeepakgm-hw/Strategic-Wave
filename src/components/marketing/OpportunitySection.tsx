@@ -4,18 +4,21 @@ const OPPORTUNITIES = [
     title: "Customers forget.",
     description:
       "Paper cards get lost and offers disappear. Loyalty should be easier to keep.",
+    tag: "Why paper fails",
   },
   {
     num: "02",
     title: "Marketing feels hard.",
     description:
       "Independent businesses need practical ways to engage customers without enterprise complexity.",
+    tag: "The complexity gap",
   },
   {
     num: "03",
     title: "Growth is hard to see.",
     description:
       "Owners need a clearer view of memberships, repeat visits, rewards and engagement.",
+    tag: "Visibility gap",
   },
 ];
 
@@ -48,6 +51,7 @@ export function OpportunitySection() {
               <span className="sw-opp-num">{item.num}</span>
               <h3 className="sw-opp-title">{item.title}</h3>
               <p className="sw-opp-desc">{item.description}</p>
+              <span className="sw-opp-tag">{item.tag}</span>
             </article>
           ))}
         </div>

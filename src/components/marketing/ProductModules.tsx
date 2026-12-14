@@ -46,6 +46,7 @@ const SUPPORTING_MODULES = [
     icon: ArrowLeftRight,
     description:
       "Connections to supported billing and POS systems so eligible purchases can be recorded and rewards calculated with less manual effort.",
+    microLabel: "Supported POS → Idempotent Key",
   },
   {
     code: "WAVE / 04",
@@ -54,6 +55,7 @@ const SUPPORTING_MODULES = [
     icon: Bell,
     description:
       "Permission-based customer updates, reward reminders and campaigns with consent and preferences at the centre.",
+    microLabel: "Opt-in consent · Reward alerts",
   },
   {
     code: "WAVE / 05",
@@ -62,6 +64,7 @@ const SUPPORTING_MODULES = [
     icon: LineChart,
     description:
       "A clear view of enrolments, active members, repeat visits, points, redemptions and campaign performance.",
+    microLabel: "Enrolments · Redemptions · Visits",
   },
   {
     code: "WAVE / 06",
@@ -70,6 +73,7 @@ const SUPPORTING_MODULES = [
     icon: TrendingUp,
     description:
       "Practical customer segments and retention campaigns that turn customer understanding into action.",
+    microLabel: "Segments · Return-visit nudges",
   },
 ];
 
@@ -199,6 +203,10 @@ export function ProductModules({
                   <p className="mt-2 text-xs leading-relaxed text-[#a5b6aa]">
                     {mod.description}
                   </p>
+                </div>
+
+                <div className="mt-5 border-t border-white/10 pt-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8da396]">
+                  {mod.microLabel}
                 </div>
               </article>
             );

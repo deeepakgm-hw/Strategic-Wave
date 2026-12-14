@@ -48,22 +48,36 @@ export function FAQSection() {
       aria-labelledby="faq-heading"
     >
       <div className="sw-container">
-        <div className="sw-section-header reveal">
-          <div>
+        <div className="sw-faq-layout">
+          <div className="sw-faq-sticky reveal">
             <div className="sw-eyebrow text-[#b9f7cf]">
               07 / Frequently asked questions
             </div>
             <h2 id="faq-heading" className="sw-section-heading">
               Clear answers. No guesswork.
             </h2>
+            <p className="sw-section-lead mt-5 text-[#a5b6aa]">
+              Everything you need to know about what is available today and what
+              is on the StrategicWave roadmap.
+            </p>
+            <div className="mt-8 rounded-lg border border-white/10 bg-[#183329] p-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#d8ff63]">
+                Still have questions?
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-[#c2cfc5]">
+                Talk directly with the Halfwave Platforms team about pilot
+                onboarding for your café or local business.
+              </p>
+              <a
+                href="mailto:strategiccwave@gmail.com?subject=StrategicWave%20Question"
+                className="mt-3 inline-block font-mono text-[11px] uppercase tracking-[0.08em] text-[#b9f7cf] underline underline-offset-4 hover:text-[#d8ff63]"
+              >
+                strategiccwave@gmail.com ↗
+              </a>
+            </div>
           </div>
-          <p className="sw-section-lead text-[#a5b6aa]">
-            Everything you need to know about what is available today and what
-            is on the StrategicWave roadmap.
-          </p>
-        </div>
 
-        <div className="sw-faq-list reveal">
+          <div className="sw-faq-list reveal">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             const buttonId = `faq-btn-${idx}`;
@@ -104,6 +118,7 @@ export function FAQSection() {
               </div>
             );
           })}
+          </div>
         </div>
       </div>
     </section>

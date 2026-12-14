@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -53,6 +56,8 @@ const DEMO_REWARDS = [
 ];
 
 export function BusinessConsolePreview() {
+  const [activeTab, setActiveTab] = useState("Overview");
+
   return (
     <section
       id="console"
@@ -106,18 +111,21 @@ export function BusinessConsolePreview() {
                 <div className="space-y-1">
                   {SIDEBAR_ITEMS.map((item) => {
                     const Icon = item.icon;
+                    const isActive = activeTab === item.label;
                     return (
-                      <div
+                      <button
                         key={item.label}
-                        className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs ${
-                          item.active
+                        type="button"
+                        onClick={() => setActiveTab(item.label)}
+                        className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs transition cursor-pointer ${
+                          isActive
                             ? "bg-[#183329] font-medium text-[#d8ff63]"
-                            : "text-[#a5b6aa]"
+                            : "text-[#a5b6aa] hover:bg-[#183329]/50 hover:text-[#fffef8]"
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{item.label}</span>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -129,13 +137,31 @@ export function BusinessConsolePreview() {
 
             {/* Console Main */}
             <div className="p-4 sm:p-7">
+              {/* Mobile/Tablet Interactive Tab Strip */}
+              <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1 lg:hidden">
+                {SIDEBAR_ITEMS.slice(0, 5).map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => setActiveTab(item.label)}
+                    className={`shrink-0 rounded px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em] transition cursor-pointer ${
+                      activeTab === item.label
+                        ? "bg-[#0b1713] font-semibold text-[#d8ff63]"
+                        : "border border-[#dce4d8] bg-[#fffef8] text-[#4b5e53]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="font-display text-xl font-semibold tracking-[-0.03em] text-[#12231c]">
                     Good morning, The Daily Grind.
                   </h3>
                   <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#557864]">
-                    Illustrative loyalty pulse · Sample business data
+                    {activeTab} · Illustrative loyalty pulse · Sample business data
                   </p>
                 </div>
                 <span className="rounded bg-[#dff3d9] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#2e6b43]">

@@ -5,6 +5,8 @@ export function HeroSection() {
   return (
     <>
       <section className="sw-hero" aria-labelledby="hero-heading">
+        {/* Subtle architectural gridlines */}
+        <div className="sw-hero-gridlines" aria-hidden="true" />
         {/* Restrained abstract wave motif */}
         <svg
           aria-hidden="true"

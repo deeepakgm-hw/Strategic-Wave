@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { ArrowUpRight, QrCode, Smartphone } from "lucide-react";
 
 const WALLET_BULLETS = [
@@ -8,6 +11,10 @@ const WALLET_BULLETS = [
 ];
 
 export function WalletExperience() {
+  const [walletPlatform, setWalletPlatform] = useState<"apple" | "google">(
+    "apple"
+  );
+
   return (
     <section
       id="wallet"
@@ -17,9 +24,42 @@ export function WalletExperience() {
       <div className="sw-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Phone & Pass Visual */}
         <div
-          className="relative flex min-h-[420px] items-center justify-center reveal"
+          className="relative flex min-h-[450px] flex-col items-center justify-center reveal"
           aria-label="Illustrative mobile wallet loyalty pass mockup"
         >
+          {/* Wallet Preview Switcher */}
+          <div
+            role="tablist"
+            aria-label="Wallet pass preview platform"
+            className="relative z-20 mb-5 inline-flex rounded-md border border-white/15 bg-[#0b1713] p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={walletPlatform === "apple"}
+              onClick={() => setWalletPlatform("apple")}
+              className={`rounded px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition cursor-pointer ${
+                walletPlatform === "apple"
+                  ? "bg-[#d8ff63] font-semibold text-[#0b1713]"
+                  : "text-[#a5b6aa] hover:text-[#fffef8]"
+              }`}
+            >
+              Apple Wallet (Planned)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={walletPlatform === "google"}
+              onClick={() => setWalletPlatform("google")}
+              className={`rounded px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition cursor-pointer ${
+                walletPlatform === "google"
+                  ? "bg-[#d8ff63] font-semibold text-[#0b1713]"
+                  : "text-[#a5b6aa] hover:text-[#fffef8]"
+              }`}
+            >
+              Google Wallet (Planned)
+            </button>
+          </div>
           {/* Soft Mint/Lime wave motif */}
           <svg
             aria-hidden="true"
@@ -51,19 +91,43 @@ export function WalletExperience() {
               </span>
             </div>
 
-            <div className="rounded-2xl bg-gradient-to-br from-[#d8ff63] via-[#b9f7cf] to-[#87d2a9] p-4 text-[#0b1713]">
+            <div
+              className={`rounded-2xl p-4 transition-colors duration-300 ${
+                walletPlatform === "apple"
+                  ? "bg-gradient-to-br from-[#d8ff63] via-[#b9f7cf] to-[#87d2a9] text-[#0b1713]"
+                  : "bg-[#0b1713] text-[#fffef8] border border-[#d8ff63]/40"
+              }`}
+            >
               <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.1em]">
                 <span className="font-display text-xs font-bold tracking-[-0.04em]">
                   the daily grind.
                 </span>
-                <span>CLUB PASS</span>
+                <span
+                  className={
+                    walletPlatform === "google" ? "text-[#d8ff63]" : ""
+                  }
+                >
+                  {walletPlatform === "apple" ? "APPLE WALLET" : "GOOGLE WALLET"}
+                </span>
               </div>
               <p className="mt-4 font-display text-lg font-bold leading-tight tracking-[-0.04em]">
                 MEMBER REWARDS
               </p>
-              <div className="mt-5 flex items-end justify-between border-t border-[#0b1713]/15 pt-2.5">
+              <div
+                className={`mt-5 flex items-end justify-between border-t pt-2.5 ${
+                  walletPlatform === "apple"
+                    ? "border-[#0b1713]/15"
+                    : "border-white/15"
+                }`}
+              >
                 <div>
-                  <span className="block font-mono text-[8px] uppercase text-[#183329]">
+                  <span
+                    className={`block font-mono text-[8px] uppercase ${
+                      walletPlatform === "apple"
+                        ? "text-[#183329]"
+                        : "text-[#a5b6aa]"
+                    }`}
+                  >
                     Balance
                   </span>
                   <strong className="font-display text-xl font-bold">
